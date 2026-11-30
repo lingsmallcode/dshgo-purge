@@ -96,13 +96,6 @@ curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode/dshgo-purge/rele
 
 ---
 
-[![release](https://img.shields.io/github/v/release/lingsmallcode/dshgo-purge)](https://github.com/lingsmallcode/dshgo-purge/releases)
-[![license](https://img.shields.io/github/license/lingsmallcode/dshgo-purge)](LICENSE)
-[![host](https://img.shields.io/badge/DSH-0.2.2--rc.1%20~%20rc.3-4B8BBE)](#兼容范围)
-[![patches](https://img.shields.io/badge/engine%20patches-<!--N:patches-->85<!--/N-->-important)](#四层结构)
-[![probes](https://img.shields.io/badge/refusal%20probes-<!--N:probes-->168<!--/N-->-brightgreen)](#自检与验收)
-[![deps](https://img.shields.io/badge/dependencies-0-blueviolet)](#四层结构)
-[![stars](https://img.shields.io/github/stars/lingsmallcode/dshgo-purge?style=social)](https://github.com/lingsmallcode/dshgo-purge/stargazers)
 
 ---
 
