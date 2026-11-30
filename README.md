@@ -97,9 +97,6 @@ curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode/dshgo-purge/rele
 
 ---
 
-
----
-
 ## 面板
 
 装完在对话界面里多出**三个面板**，都在同一个插件里 —— 插件管理器只有一条，目录名以 `dsh-go-` 开头。
