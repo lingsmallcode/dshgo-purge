@@ -14,13 +14,9 @@
 
 把 DSH 宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。装完自动带配置面板与体检，一条命令装 / 升 / 退。
 
-## 一键安装
+## 安装
 
-**新手三步**：
-
-1. **找到终端** —— 打开 dsh-go App，在侧边抽屉/工具栏里找「终端」入口（找不到就直接在对话里问 AI「帮我打开终端」）。
-2. **粘贴指令** —— 把下面这条命令整段复制进终端、回车，等它自己跑完（约 10–30 秒，中间刷一堆字是正常的）。
-3. **重启 + 开新对话** —— 完全退出 App 再重新打开，然后**开一个新对话**。引擎只在启动时加载插件，旧对话不带新注入。新对话里问一句「purge 模式是什么版本」，能答出来就装好了。
+**A · 一条命令** —— 需 python3（自带）；主站挂自动换镜像。
 
 ```bash
 python3 -c "
@@ -36,24 +32,20 @@ else: sys.exit('三个源都失败，检查网络')
 " | bash
 ```
 
-**这条只需要 python3**（dsh-go 的本机环境自带，`/opt/python`，所有用户都有），不碰 curl、不碰 wget：
-主站 → 镜像一 → 镜像二 自动切换，并且**只接受以 `#!` 开头的响应**——镜像挂掉时它常回一段 HTML 错误页，旧写法会把这页喂给 bash，看起来是一堆乱码报错。
-
-### 另一条路：先下 install.sh，再直装
-
-不想用 `| bash` 管道时（想先看一眼脚本、留着反复跑，或者管道被拦），分两步：先把 `install.sh` 下到本机，再就地执行。
+**B · 先下后装** —— 需 node（自带）；想先看脚本、或管道被拦时用。
 
 ```bash
 node -e "fetch('https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})" && cd /root && bash install.sh
 ```
 
-它做三件事：
+<details>
+<summary>第一次装？两个提醒</summary>
 
-- `fetch` 取脚本；`!r.ok` 就抛 `HTTP <状态码>`，不会把镜像的 HTML 错误页当脚本跑；
-- 写到 `/root/install.sh` 并打印字节数；
-- `cd /root && bash install.sh` 在脚本所在目录执行（安装器按当前目录找相对路径）。
+- **终端在哪**：dsh-go 侧边抽屉里；找不到就在对话里问一句「帮我打开终端」。
+- **为什么只认 `#!`**：镜像挂掉时常回一段 HTML 错误页，不校验就会把错误页喂给 bash，看起来像乱码报错。
 
-需要 `node`（dsh-go 本机环境自带，`/opt/node`）。脚本落在 `/root/install.sh`，可以先 `cat` 看内容，重复执行也不用重新下载。
+</details>
+
 
 **装完完全退出 App 再打开** —— 宿主只在启动时加载插件。
 
