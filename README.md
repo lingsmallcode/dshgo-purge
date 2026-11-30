@@ -43,7 +43,9 @@ else: sys.exit('三个源都失败，检查网络')
 
 不想用 `| bash` 管道时（想先看一眼脚本、留着反复跑，或者管道被拦），分两步：先把 `install.sh` 下到本机，再就地执行。
 
-    node -e "fetch('https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})" && cd /root && bash install.sh
+```bash
+node -e "fetch('https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})" && cd /root && bash install.sh
+```
 
 它做三件事：
 
