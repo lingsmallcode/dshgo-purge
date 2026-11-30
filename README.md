@@ -1,5 +1,16 @@
 # dshgo-purge · DSH 开发工具箱
 
+<p align="center">
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/lingsmallcode/dshgo-purge?style=flat-square&label=%E7%89%88%E6%9C%AC&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/lingsmallcode/dshgo-purge/stargazers"><img alt="Star" src="https://img.shields.io/github/stars/lingsmallcode/dshgo-purge?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="下载 install.sh" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-install.sh-4B67B4?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://github.com/lingsmallcode/dshgo-purge"><img alt="GitHub 仓库" src="https://img.shields.io/badge/GitHub-dshgo--purge-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>
+</p>
+
+
 把 DSH 宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。装完自动带配置面板与体检，一条命令装 / 升 / 退。
 
 ## 一键安装
