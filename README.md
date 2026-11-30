@@ -32,7 +32,8 @@ else: sys.exit('三个源都失败，检查网络')
 " | bash
 ```
 
-**B · 先下后装** —— 需 node（自带）；想先看脚本、或管道被拦时用。
+**B · 先下 `install.sh`，再执行** —— 需 node（dsh-go 自带，`node -v` 可查）；
+把安装脚本下到 `/root/install.sh`（下载后可以先 `cat` 看，再执行），适合想先看脚本、或 `| bash` 被拦的情况。
 
 ```bash
 node -e "fetch('https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})" && cd /root && bash install.sh
