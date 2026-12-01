@@ -5,6 +5,7 @@
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/lingsmallcode/dshgo-purge?style=flat-square&label=%E7%89%88%E6%9C%AC&color=4B67B4&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://github.com/lingsmallcode/dshgo-purge/stargazers"><img alt="Star" src="https://img.shields.io/github/stars/lingsmallcode/dshgo-purge?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://qm.qq.com/cgi-bin/qm/qr?uin=903327163"><img alt="QQ 群" src="https://img.shields.io/badge/QQ%20%E7%BE%A4-903327163-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
