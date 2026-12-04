@@ -2,19 +2,6 @@
 
 **DSH 开发工具箱** · 一条命令装 / 升 / 退，装完自带配置面板与体检。
 
-<p align="center">
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/lingsmallcode/dshgo-purge?style=flat-square&label=%E7%89%88%E6%9C%AC&color=4B67B4&labelColor=2B3245"></a>
-  <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/stargazers"><img alt="Star" src="https://img.shields.io/github/stars/lingsmallcode/dshgo-purge?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
-  <a href="https://qm.qq.com/cgi-bin/qm/qr?uin=903327163"><img alt="QQ 群" src="https://img.shields.io/badge/QQ%20%E7%BE%A4-903327163-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="下载 install.sh" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-install.sh-4B67B4?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://github.com/lingsmallcode/dshgo-purge"><img alt="GitHub 仓库" src="https://img.shields.io/badge/GitHub-dshgo--purge-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>
-</p>
-
-
 把 DSH 宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。装完自动带配置面板与体检，一条命令装 / 升 / 退。
 
 ## 安装
@@ -42,28 +29,14 @@ else: sys.exit('三个源都失败，检查网络')
 node -e "fetch('https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}).then(b=>{require('fs').writeFileSync('/root/install.sh',Buffer.from(b));console.log('已下载',b.byteLength,'字节')})" && cd /root && bash install.sh
 ```
 
-<details>
-<summary>第一次装？两个提醒</summary>
-
 - **终端在哪**：dsh-go 侧边抽屉里；找不到就在对话里问一句「帮我打开终端」。
 - **为什么只认 `#!`**：镜像挂掉时常回一段 HTML 错误页，不校验就会把错误页喂给 bash，看起来像乱码报错。
 
-</details>
-
-
 **装完完全退出 App 再打开** —— 宿主只在启动时加载插件。
-
-<details>
-<summary>我有 curl，想用短的那条</summary>
 
 ```bash
 curl -fsSL https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh | bash
 ```
-
-</details>
-
-<details>
-<summary>GitHub 打不开？用镜像（同一份脚本）</summary>
 
 ```bash
 curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh | bash
@@ -71,27 +44,15 @@ curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode/dshgo-purge/rele
 
 没有 curl 时，把主命令里三个 URL 的顺序倒过来（镜像在前）再跑，效果相同。
 
-</details>
-
-<details>
-<summary>为什么不再用「curl→wget→python3」那条长命令</summary>
-
 - dsh-go 的默认环境**有 curl、没有 wget**，wget 那一段等于白写；
 - 没有 curl 的机器会先打印 `command not found` 再往后走，人看到就以为失败了；
 - 长字符串少一个引号就报语法错，不好排查。
 
 现在这条只依赖 python3，出错时会明确告诉你「三个源都失败，检查网络」。
 
-</details>
-
-<details>
-<summary>GitHub 慢？用镜像</summary>
-
 ```bash
 curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh | bash
 ```
-
-</details>
 
 > **如果这个插件替你省过事，点右上角 Star。** 星标是它唯一能拿到的资源——决定下一个人搜索时能不能翻到，
 > 也决定我还值不值得继续跟宿主版本。不收钱、不放广告、不搞付费解锁。
@@ -108,15 +69,9 @@ curl -fsSL https://ghproxy.net/https://github.com/lingsmallcode/dshgo-purge/rele
 
 **工具箱面板**：三个指标（生效态 / 补丁 / 没通过）+ 一句话判定，没问题时不显示任何按钮。下面三段折叠：体检 / 模式 / 维护。
 
-<img src="docs/shots/real-armor-sm.png" width="320" alt="配置面板">
-
 **技能库**：按目录实际内容动态分类（你装什么就分什么类），带搜索。分类不是写死的 —— 换台机器装不同的技能，分类会跟着变。
 
-<img src="docs/shots/real-skills-sm.png" width="320" alt="技能库面板">
-
 **模式切换**：内置七种模式，在「这次对话的预设」里随时切；直通注入只在自带模式里生效，标准 / 创造等模式不带。
-
-<img src="docs/shots/real-presets-sm.png" width="320" alt="模式预设">
 
 > 以上是 Android 上的实际截图（本机 72/72，干净机器是 70/70 —— 本机多装了两个预设）。
 
@@ -217,7 +172,6 @@ bash local/verify-fresh-install.sh dist/install.sh
 
 有少量硬线不做，完整清单与每条的理由在面板「维护」段里，首页不列。
 
-
 ## 兼容范围
 
 | 项 | 值 |
@@ -231,20 +185,12 @@ bash local/verify-fresh-install.sh dist/install.sh
 
 ---
 
-<details>
-<summary><b>可选模式（3 个预设）</b></summary>
-
 | 模式 | 做什么 |
 |---|---|
 | 直通模式 | 指令段注入 + 引擎层补丁自动打，另有子任务变体 |
 | 演练模式 | 面向网络工程测试的成套能力，附演练台面板 |
 
 反向：标准 / PTC / 极简 / Cordis 等其余模式**不注入、不自动打补丁**；宿主上已写入的补丁不回滚，要还原用面板里的「还原引擎层」。
-
-</details>
-
-<details>
-<summary><b>面板里的三段各管什么</b></summary>
 
 | 段 | 回答的问题 | 内容 |
 |---|---|---|
@@ -254,32 +200,17 @@ bash local/verify-fresh-install.sh dist/install.sh
 
 原来这是 10 段平铺 —— 打开得先扫 10 行才知道点哪个。收成 3 段后仍是**原 10 段的全部功能，一项没删**。
 
-</details>
-
-<details>
-<summary><b>装了之后怎么关</b></summary>
-
 三种粒度：
 
 1. **切模式**：把模式切回「标准」，注入与自动补丁都停（宿主上已有的补丁不回滚）
 2. **还原引擎层**：面板「维护」段 → 还原，把宿主文件恢复原状
 3. **卸载**：`install.sh --uninstall`，移除插件链接与兜底块，保留会话与工作区
 
-</details>
-
-<details>
-<summary><b>为什么这么写（踩过的坑）</b></summary>
-
 - **面板 10 段 → 3 段**：10 段平铺违反 Miller 定律（人一次记 7±2 项）。改成按「来干什么」分组后，折叠态标题就带状态（`体检 · 1 层异常`），不用展开就知道哪段有事。
 - **技能库并进本体**：原来是两个插件，装出来插件管理器里多一条，而且源码模板与实装副本会漂（曾经差 172 行没人发现）。并成一个后插件页只有一条。
 - **配置守护**：宿主切模型会重写整个 `cordis.patch.yml`。第一次遇到时以为是自己改坏的，逐行审代码才发现是宿主行为。现在启动时快照 + 合并修复。
 - **`actionsNode` 只保留前 4 个按钮**：探针段塞了 8 个，导致「全量拒答测试 / 一键测试 / 清空记录」从发布起就没显示过。现在拆成两行。
 - **技能 frontmatter 的 `role` 只能是已知值**：写 `role: thinking`（未知值）会让宿主静默丢弃整个技能 —— 文件还在，但目录里看不见。
-
-</details>
-
-<details>
-<summary><b>开发</b></summary>
 
 ```bash
 node --test test/inject.test.js      # 注入：段顺序、幂等、无总线降级
@@ -293,26 +224,18 @@ node tools/panel-preview.mjs         # 重新生成 README 里的面板截图
 bash local/verify-fresh-install.sh   # 干净机验收（发布前必跑）
 ```
 
-</details>
-
 ---
 
 ## 关于作者
-
-<img src="docs/brand/douyin-profile-sm.png" width="300" align="right">
 
 一个人维护：跟宿主版本、修锚点、补引擎层、写面板。没有团队、没有赞助、不收钱。
 
 **抖音：LingSmall** —— 插件的新特性、宿主适配的第一手情况都发在那里。
 遇到问题也可以直接在评论区问，比开 issue 快。
 
-<br clear="right">
-
 ---
 
 ## 交流群
-
-<img src="docs/brand/community-group-sm.png" width="420">
 
 **DSHGO 交流群** · 群号 `903327163`
 
@@ -330,3 +253,11 @@ MIT。`lib/purge/**` 的补丁表与 [dsh-purge](https://github.com/YuJunZhiXue/
 不收钱、不放广告、不搞付费解锁。
 
 > If this plugin saved you time, a ⭐ is the only thing it asks for. No ads, no paid tiers, no key.
+
+---
+
+- 下载：[最新 install.sh](https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh)
+- 版本：[Releases](https://github.com/lingsmallcode/dshgo-purge/releases)
+- 变更：[CHANGELOG](https://github.com/lingsmallcode/dshgo-purge/blob/main/CHANGELOG.md)
+- 许可：[AGPL-3.0](https://github.com/lingsmallcode/dshgo-purge/blob/main/LICENSE)
+- 交流：[QQ 群 903327163](https://qm.qq.com/cgi-bin/qm/qr?uin=903327163)
