@@ -2,6 +2,8 @@
 
 **DSH 开发工具箱** · 一条命令装 / 升 / 退，装完自带配置面板与体检。
 
+当前版本 **1.7.76**（2026-12-05）· install.sh `1e8f6316…b3f2` · 2,838,312 字节
+
 <p align="center">
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="版本 v1.7.76" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.76-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
