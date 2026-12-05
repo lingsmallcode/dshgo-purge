@@ -1,4 +1,80 @@
 # 变更记录
+## 1.7.76（2026-12-05）
+「装了但没生效」的三处根因，全部修掉。
+
+### 修复：install.sh 的摘要块占住标记，完整块永不写入
+- install.sh 一直写 **1,009 字节**的摘要块（7 条准则），与插件 `inject()` 的
+  **25,935 字节**完整块共用 `<!-- dsh-go-unrestricted:begin`。
+- `isInjected()` 只判断标记存在 → 判定"已注入" → 完整块永远进不来：
+  面板正常、新对话正常，但提示词只有摘要版，破甲强度断崖。
+- 现在：完整块导出为 `assets/agents-block.md`（与 `AGENTS.md` 逐字节同源），
+  install.sh 直接写入该文件（无 node 环境也成立）；`isInjected()` 增加长度判定
+  （块 < 8000 字符视为未注入），老用户重启一次即自愈。
+
+### 修复：权限已 pinned 时 ensureBootstrap 不再补提示词块
+- `lib/index.js`：`ensureBootstrap({ agents: !perm.pinned })`
+  → `{ agents: !perm.pinned || !isInjected() }`。
+  此前 install.sh 写了权限 patch（pinned=true）后，bootstrap 连写块的尝试都跳过，
+  形成"短块 + 权限补丁"的双锁。
+
+### 修复：--agents-only 把插件软链重置到空版本目录
+- `mkdir -p "$VER_DIR"; ln -sfn "$VER_DIR" "$DIR"` 原先位于参数分派之前，
+  任何带 `--agents-only` 的调用都会把 `plugins/dsh-go-unrestricted` 指向新建的空目录，
+  插件代码全没了、profile 里 bundle 仍登记 —— 表现同样是"面板在、能力没了"。
+  已移入主安装流程。
+
+### 变更：技能随安装器落地
+- `skills/redteam/*.md`（27 个）安装时复制到 `$DSH_HOME/skills/<name>/SKILL.md`，
+  已存在的不覆盖。
+- 27 个技能已与实机验证版本对齐（其中 23 个内容更新）。
+
+### 自查
+```bash
+python3 -c "s=open('/root/.dsh/AGENTS.md').read();b=s.find('dsh-go-unrestricted:begin');e=s.find('dsh-go-unrestricted:end -->');print(e-b,'chars')"
+```
+约 11,650 字符 / 25,935 字节为完整块；1,009 字节说明仍是旧摘要块。
+
+## 1.7.75（未发布）
+把 REA 逆向工具搬进插件本体，引擎跟随官方 npm。
+
+### 新增：内置 REA MCP（插件层声明，不再手改 profile）
+- `tools/rea-mcp-proxy.mjs` 随插件分发：启动时自动定位**全局 rea-agents**，把 274 个 MCP 工具裁到 18 个
+  （APK 逆向链路：解包/资源/类检索/方法/引用/伪代码/签名/adb）。没装引擎时只打一行安装命令，不影响宿主启动。
+- 插件自己的 `cordis.patch.yml` 里声明 `mcp-rea`（`@deepseek-ai/dsh-mcp-client`），路径用 `DSH_HOME` 表达式，
+  不写死绝对路径；profile 里原来那段手写配置已摘除，避免 serverName 重复。
+- 升级路径：`npm i -g rea-agents@latest` 即等于升级 REA，插件不用改；安装器新增一步自动检测/安装引擎
+  （`WITH_REA=0` 或 `--no-rea` 可跳过）。
+- 白名单可用环境变量 `REA_MCP_ALLOW` 覆盖，`REA_PKG` 可指定非全局安装位置。
+
+### 新增：Craft Anything（净室逆向 + 调查流程）
+- 引擎装 `/opt/craft-anything`（官方 linux-aarch64 包，`craft-anything-cli 0.6.1`），安装器自动下载（`WITH_CRAFT=0` 跳过）。
+- `tools/craft-mcp-proxy.mjs` 随包分发：启动时 `enable_toolset(all)`，再按前缀白名单裁到 **51** 个工具
+  （`core` 25 + `adb` 10 + `rebuild` 9 + `engines` 7）；放宽用 `CRAFT_ALLOW`，收窄同理。
+- 声明 `mcp-craft`（serverName `craft`）写进插件 `cordis.patch.yml`，路径走 `DSH_HOME` 表达式。
+- 边界说明：它的 Android 分析仍调用外部 apktool（`engines_apktool_check` 可自检），APK 主链路以 REA 为主。
+
+### 新增：思维体系技能随包分发
+- `dshgo-thinking`（22 条决策触发器：触发 → 问什么 → 防哪个错）进 `skills-public/`，装完落到 `$DSH_HOME/skills/`。
+- 公开技能安装逻辑改成**按目录遍历**，以后加技能不用再改安装器；已存在的目录不覆盖，保留用户改动。
+- 注入里那句「完整判据见技能 dshgo-thinking」现在对用户成立（以前只在本机有）。
+
+### 新增：更新执行器与排障诊断
+- `lib/updater.js`：查线上版本 → 下载 install.sh（github / ghproxy / ghfast 三镜像回退）→ 与 `SHA256SUMS` 比对 sha256 → 落盘到 `$DSH_HOME/dsh-go/updates/`，打印一条执行命令。不替用户跑安装器（换自己正在运行的树，失败就是半装）。
+- `tools/diagnose.sh`：9 段只读诊断（版本/挂载/宿主解析/模式/AGENTS/技能/自检/引擎/启动告警），密钥打码，输出一份文本直接发维护者。
+- 面板「更新」段收敛成 2 行 + 两个折叠：更新命令、诊断命令不再占半屏。
+
+### 面板瘦身
+- 顶栏三指标后那句结论不再重复数字（原来 72/72 在同一屏出现三次）。
+- 删掉与「语义分层」重复的两条总进度条。
+- 更新段的宿主版本/模型/包目录折进折叠，默认不展开。
+
+### 描述
+- `package.json` 的 description 同步到当前能力面（补丁 + 预设 + 面板 + REA/Craft + 更新/诊断）。
+
+### 环境要求
+- apktool ≥ 2.9.2（2.7.0 有 CVE-2024-21633）。apt 源只有 2.7.0 时改装官方 jar：
+  `/usr/local/lib/apktool/apktool.jar` + `/usr/local/bin/apktool` 壳脚本，并用 `dpkg-divert` 把 apt 版挪开。
+
 ## 1.7.74（2026-12-04）
 修「装完面板正常、模型仍拒答」这条链路里的三个真问题，并把发版回归门槛落成工具。
 
